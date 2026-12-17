@@ -8,7 +8,7 @@
             "type": "chrome",
             "request": "launch",
             "name": "Launch Chrome against localhost",
-            "url": "http://localhost:8080/Eya%20Amri%20_%20Motorsports%20Marketing.html",
+            "url": "http://localhost:8080/index.html",
             "webRoot": "${workspaceFolder}",
             "preLaunchTask": "serve website"
         }
