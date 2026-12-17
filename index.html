@@ -53,6 +53,7 @@ section{scroll-margin-top:50px}.pad{padding:70px 20px}
 #about p{margin-top:16px;text-align:left;font-size:clamp(1.05rem,1.35vw,1.25rem);line-height:1.65}#about div img{margin:20px auto 0;width:70%}
 @media(max-width:700px){#about{grid-template-columns:1fr}}
 @media(max-width:700px){.ev{flex-basis:220px}.ev.active{flex-basis:82vw}.ev div{min-height:260px;padding:20px 16px}.ev.active h3{font-size:1.35rem}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{width:100%}#track{gap:14px;padding:32px 16px}}
 #news{background:var(--p);color:var(--n)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;max-width:1000px;margin:36px auto 24px}
 .card{background:none;color:inherit;padding:0;text-align:left}.card span{display:block;overflow:hidden}.card img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .4s}.card:hover img{transform:scale(1.06)}
 .card small{display:flex;gap:12px;align-items:center;margin:12px 0;font-weight:700}.card small i{flex:1;height:1px;background:currentColor;opacity:.5}
@@ -127,7 +128,7 @@ const head=n=>`<small>${n[0]}<i></i>${n[1]}</small>`;
 $('#g').innerHTML=news.map((n,i)=>`<button class="card" data-i="${i}"><span>
 <img src="${n[3]}" alt=""></span>${head(n)}${n[2]}</button>`).join('');
 const show=h=>{db.innerHTML=h;d.showModal()};
-const item=n=>`<img src="${n[3]}" alt="">${head(n).replace('<i></i>''  ')}<h3>${n[2]}</h3>`;
+const item=n=>`<img src="${n[3]}" alt="">${head(n).replace('<i></i>',' · ')}<h3>${n[2]}</h3>`;
 $('#g').onclick=e=>{const c=e.target.closest('.card');if(c)show(item(news[c.dataset.i]))};
 $('#all').onclick=()=>show(news.map(item).join(''));
 d.onclick=e=>{if(e.target===d)d.close()};
